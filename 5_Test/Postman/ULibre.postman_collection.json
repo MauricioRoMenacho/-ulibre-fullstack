@@ -1,0 +1,774 @@
+{
+  "info": {
+    "name": "ULibre API",
+    "_postman_id": "ulibre-0000-0000-0000-000000000001",
+    "description": "Coleccion de pruebas de la API de ULibre (HU-01 a HU-13). Usa {{baseUrl}}. Estructura inspirada en NexusMonolitico (referencia tecnica). Uso academico.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Zonas (EP01)",
+      "item": [
+        {
+          "name": "Listar zonas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zonas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zonas"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Obtener zona por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zonas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zonas",
+                "1"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Registrar zona (valida)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zonas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zonas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"S4\",\n  \"capacidadTotal\": 50\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar zona capacidad<=0 (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zonas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zonas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"S5\",\n  \"capacidadTotal\": 0\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar zona nombre duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zonas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zonas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"S1\",\n  \"capacidadTotal\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar zona",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zonas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zonas",
+                "1"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"S1\",\n  \"capacidadTotal\": 130\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar zona",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zonas/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zonas",
+                "3"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Disponibilidad publica (EP01 / HU-03)",
+      "item": [
+        {
+          "name": "Consultar disponibilidad (sin sesion)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/disponibilidad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "disponibilidad"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Validaciones (EP02 / HU-04)",
+      "item": [
+        {
+          "name": "Validacion aprobada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/validaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validaciones"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carne\": \"20235131\",\n  \"placa\": \"ABC-123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Carne no vigente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/validaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validaciones"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carne\": \"20201848\",\n  \"placa\": \"GHI-012\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Carne no registrado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/validaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validaciones"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carne\": \"99999999\",\n  \"placa\": \"ABC-123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Vehiculo no autorizado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/validaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validaciones"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carne\": \"20235131\",\n  \"placa\": \"XYZ-789\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Movimientos (EP02 / EP04)",
+      "item": [
+        {
+          "name": "Registrar ingreso (valido)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"INGRESO\",\n  \"idZona\": 1,\n  \"carne\": \"20235131\",\n  \"placa\": \"ABC-123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar salida (valida)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"SALIDA\",\n  \"idZona\": 1,\n  \"carne\": \"20235131\",\n  \"placa\": \"ABC-123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Ingreso en zona llena S2 (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"INGRESO\",\n  \"idZona\": 2,\n  \"carne\": \"20234862\",\n  \"placa\": \"DEF-456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Historial completo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Historial filtrado por zona y tipo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos?zona=1&tipo=INGRESO",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ],
+              "query": [
+                {
+                  "key": "zona",
+                  "value": "1"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INGRESO"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Historial rango invalido (422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos?fechaInicio=2026-07-20&fechaFin=2026-07-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-07-20"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-07-01"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Usuarios (EP03)",
+      "item": [
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Filtrar usuarios por carne o nombre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?filtro=Mauricio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "filtro",
+                  "value": "Mauricio"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Registrar usuario + vehiculo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carne\": \"20239999\",\n  \"nombreCompleto\": \"Nuevo Alumno\",\n  \"fechaVigencia\": \"2028-12-31\",\n  \"vehiculos\": [\n    {\n      \"placa\": \"JKL-345\",\n      \"marcaModelo\": \"Hyundai Accent\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar usuario carne duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carne\": \"20235131\",\n  \"nombreCompleto\": \"Duplicado\",\n  \"fechaVigencia\": \"2028-12-31\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carne\": \"20235131\",\n  \"nombreCompleto\": \"Mauricio A. Rodriguez\",\n  \"fechaVigencia\": \"2028-12-31\",\n  \"estado\": \"activo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "4"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Vehiculos (EP03)",
+      "item": [
+        {
+          "name": "Listar vehiculos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculos"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Filtrar vehiculos por placa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculos?filtro=ABC",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculos"
+              ],
+              "query": [
+                {
+                  "key": "filtro",
+                  "value": "ABC"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Registrar vehiculo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idUsuario\": 2,\n  \"placa\": \"MNO-678\",\n  \"marcaModelo\": \"Mazda 2\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar vehiculo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehiculos/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehiculos",
+                "2"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Reportes (EP04 / HU-13)",
+      "item": [
+        {
+          "name": "Reporte de ocupacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/ocupacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "ocupacion"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Reporte por periodo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/ocupacion?fechaInicio=2026-07-01&fechaFin=2026-07-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "ocupacion"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-07-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-07-31"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Reporte rango invalido (422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/ocupacion?fechaInicio=2026-07-31&fechaFin=2026-07-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "ocupacion"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-07-31"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-07-01"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/ULibreBE/api"
+    }
+  ]
+}

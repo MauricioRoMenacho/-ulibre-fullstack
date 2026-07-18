@@ -1,0 +1,14 @@
+# ULibre - BD de desarrollo aislada (solo PostgreSQL 18)
+services:
+  postgres-ulibre-dev:
+    image: postgres:18
+    container_name: ulibre_db_dev
+    environment:
+      POSTGRES_USER: admin_ulibre
+      POSTGRES_PASSWORD: admin_ulibre_123
+      POSTGRES_DB: ulibre_db
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql

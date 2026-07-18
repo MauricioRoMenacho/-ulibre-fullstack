@@ -1,0 +1,80 @@
+/* ULibre - identidad visual (auditoria de mockups): azul institucional + naranja de accion */
+:root {
+  --azul: #1e3a6e;
+  --azul-claro: #33507e;
+  --naranja: #e8500f;
+  --naranja-hover: #c8430c;
+  --gris-fondo: #eef1f5;
+  --gris-borde: #d5deee;
+  --texto: #1c2430;
+  --texto-suave: #5a6577;
+  --verde: #1c7a3d;
+  --verde-fondo: #e3f3e8;
+  --rojo: #c22f15;
+  --rojo-fondo: #fbe3dc;
+  --blanco: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--gris-fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+a { color: var(--azul); text-decoration: none; }
+
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+h1, h2, h3 { color: var(--azul); margin-top: 0; }
+
+.btn {
+  display: inline-block; border: none; border-radius: 8px; cursor: pointer;
+  padding: 9px 16px; font-size: 14px; font-weight: 600;
+}
+.btn-primary { background: var(--naranja); color: #fff; }
+.btn-primary:hover { background: var(--naranja-hover); }
+.btn-secondary { background: var(--azul); color: #fff; }
+.btn-outline { background: #fff; color: var(--azul); border: 1px solid var(--azul); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge-ok { background: var(--verde-fondo); color: var(--verde); }
+.badge-no { background: var(--rojo-fondo); color: var(--rojo); }
+.badge-info { background: #e6eef8; color: var(--azul); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--gris-borde); }
+th { background: #f4f6f9; color: var(--texto-suave); font-size: 13px; text-transform: uppercase; letter-spacing: .3px; }
+tr:nth-child(even) td { background: #fafbfd; }
+.mono { font-family: 'Courier New', monospace; }
+
+.barra { background: var(--gris-borde); border-radius: 6px; height: 10px; overflow: hidden; }
+.barra > span { display: block; height: 100%; background: var(--naranja); }
+
+label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: var(--texto-suave); }
+input, select {
+  width: 100%; padding: 9px 10px; border: 1px solid var(--gris-borde);
+  border-radius: 8px; font-size: 14px; background: #fff;
+}
+.error-text { color: var(--rojo); font-size: 13px; margin-top: 4px; }
+.alerta { padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-size: 14px; }
+.alerta-error { background: var(--rojo-fondo); color: var(--rojo); }
+.alerta-ok { background: var(--verde-fondo); color: var(--verde); }
+.vacio { text-align: center; color: var(--texto-suave); padding: 30px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 6px 12px; border: 1px solid var(--azul); border-radius: 999px; cursor: pointer; background: #fff; color: var(--azul); font-weight: 600; }
+.chip.activo { background: var(--azul); color: #fff; }
+.fila { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.stepper { display: flex; gap: 8px; margin-bottom: 16px; }
+.stepper .paso { flex: 1; text-align: center; padding: 8px; border-radius: 8px; background: #eef1f5; color: var(--texto-suave); font-weight: 600; font-size: 13px; }
+.stepper .paso.activo { background: var(--azul); color: #fff; }
+.telefono { max-width: 400px; margin: 0 auto; border: 10px solid #1c2430; border-radius: 28px; overflow: hidden; }
